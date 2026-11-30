@@ -26,9 +26,9 @@ const FreeLandingPage = () => {
         <p className='text-lg'>Webflow gives every team the tools to build, manage, <br className='hidden md:block' /> and grow a website that drives real revenu</p>
 
         <div className='flex gap-5 md:gap-5 m-auto md:m-0'>
-          <h3 className='bg-blue-500 text-white px-5 py-3 rounded font-semibold'>Get Started</h3>
+          <h3 className='bg-blue-500 text-white px-5 py-3 rounded font-semibold hover:opacity-85 active:scale-95 cursor-pointer'>Get Started</h3>
 
-          <h3 className='bg-[#f0f0f0] px-5 py-3 rounded font-semibold'>Talk to Sales</h3>
+          <h3 className='bg-[#f0f0f0] px-5 py-3 rounded font-semibold hover:opacity-75 active:scale-95 cursor-pointer'>Talk to Sales</h3>
         </div>
         <h4 className='flex text-lg md:justify-end'>What Engineering teams love about Webflow</h4>
 
