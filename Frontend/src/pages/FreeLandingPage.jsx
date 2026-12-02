@@ -32,7 +32,7 @@ const FreeLandingPage = () => {
         </div>
         <h4 className='flex text-lg md:justify-end'>What Engineering teams love about Webflow</h4>
 
-        <div className='flex flex-row justify-between items-center py-5 border-t-2 border-b-2 w-full gap-7 md:gap-0'>
+        <div className='flex flex-row justify-between items-center py-5 border-t-2 border-b-2 border-gray-400 w-full gap-7 md:gap-0'>
 
           <div className='flex flex-col gap-7 justify-center items-center'>
             <img src={abm} alt="" />

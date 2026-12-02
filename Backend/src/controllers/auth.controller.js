@@ -94,7 +94,7 @@ async function LoginUser(req, res) {
 
 
 async function getMeUser(req, res) {
-    const user = await userModel.findById(user.id)
+    const user = await userModel.findById(req.user.id)
 
     res.status(200).json({
         message: 'User Fetched Successfully',
