@@ -1,10 +1,12 @@
 
 import React, { useState } from 'react'
 import { Link } from 'react-router'
-import { RiUserAddFill } from '@remixicon/react'
+import { RiUserAddFill, RiUserLine, RiMailLine, RiLockPasswordLine, RiCloseLargeLine } from '@remixicon/react'
 import { useAuth } from '../hook/useAuth'
 import { useNavigate } from 'react-router'
-import { RiCloseLargeLine } from '@remixicon/react' 
+
+const inputClass = 'w-full rounded-xl border border-slate-700 bg-slate-950 py-3 pl-12 pr-4 text-slate-100 placeholder-slate-500 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/40'
+const iconClass = 'pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 transition group-focus-within:text-amber-400'
 
 const Register = () => {
 
@@ -29,34 +31,56 @@ const Register = () => {
   }
 
   return (
-    <section className='w-full h-screen bg-amber-50 flex justify-center items-center'>
+    <section className='relative flex min-h-screen w-full items-center justify-center bg-slate-950 px-4 py-20 text-slate-100'>
 
-      <h1 onClick={() => navigate('/')}
-        className='absolute top-10  right-10 bg-red-500 text-white rounded-full p-2 cursor-pointer'><RiCloseLargeLine size={32} /></h1>
+      <button type='button' onClick={() => navigate('/')} aria-label='Close'
+        className='absolute right-6 top-6 cursor-pointer rounded-full border border-slate-700 bg-slate-900 p-3 text-slate-400 transition hover:border-amber-400 hover:text-amber-400'>
+        <RiCloseLargeLine size={20} />
+      </button>
 
-      <main className='flex flex-col bg-sky-50 rounded-lg shadow-xl shadow-sky-400 w-75 lg:w-88 gap-7 px-7 lg:px-10'>
-        <h1 className='text-3xl font-medium pt-5 text-sky-600 flex items-center gap-5'><RiUserAddFill />Register</h1>
+      <main className='w-full max-w-md rounded-3xl border border-slate-800 bg-slate-900 p-8 shadow-2xl shadow-amber-500/10 sm:p-10'>
 
-        <form onSubmit={handleSubmit}
-          className='flex flex-col gap-6'>
+        <div className='mb-8 flex flex-col items-center text-center'>
+          <div className='mb-4 rounded-2xl bg-amber-400 p-4 text-slate-950'>
+            <RiUserAddFill size={28} />
+          </div>
+          <h1 className='text-3xl font-bold tracking-tight'>Register</h1>
+          <p className='mt-2 text-sm text-slate-400'>Create your account to get started</p>
+        </div>
 
-          <input onChange={(e) => setUsername(e.target.value)}
-            required className='outline-none border-[1.6px] px-6 py-3 text-lg rounded-full focus:border-sky-400 focus:ring-2 focus:ring-sky-400/60'
-            type="text" placeholder='Enter Username' />
+        <form onSubmit={handleSubmit} className='flex flex-col gap-5'>
 
-          <input onChange={(e) => setEmail(e.target.value)}
-            required className='outline-none border-[1.6px] px-6 py-3 text-lg rounded-full focus:border-sky-400 focus:ring-2 focus:ring-sky-400/60'
-            type="email" placeholder='Enter Email' />
+          <label className='group relative block'>
+            <RiUserLine size={20} className={iconClass} />
+            <input onChange={(e) => setUsername(e.target.value)} required
+              className={inputClass} type='text' placeholder='Enter Username'
+              aria-label='Username' autoComplete='username' />
+          </label>
 
-          <input onChange={(e) => setPassword(e.target.value)}
-            required className='outline-none border-[1.6px] px-6 py-3 text-lg rounded-full focus:border-sky-400 focus:ring-2 focus:ring-sky-400/60'
-            type="password" placeholder='Enter Password' />
+          <label className='group relative block'>
+            <RiMailLine size={20} className={iconClass} />
+            <input onChange={(e) => setEmail(e.target.value)} required
+              className={inputClass} type='email' placeholder='Enter Email'
+              aria-label='Email' autoComplete='email' />
+          </label>
 
-          <button className='px-15 py-3 text-lg rounded-full bg-green-600 text-white active:scale-95 cursor-pointer'
-          >Register</button>
+          <label className='group relative block'>
+            <RiLockPasswordLine size={20} className={iconClass} />
+            <input onChange={(e) => setPassword(e.target.value)} required
+              className={inputClass} type='password' placeholder='Enter Password'
+              aria-label='Password' autoComplete='new-password' />
+          </label>
 
-          <p className='pb-6'>Already have an account ? <Link className='text-sky-600' to={'/login'}>Login</Link></p>
+          <button type='submit'
+            className='mt-2 cursor-pointer rounded-xl bg-amber-400 py-3 text-lg font-semibold text-slate-950 transition hover:bg-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-200 active:scale-95'>
+            Register
+          </button>
         </form>
+
+        <p className='mt-6 text-center text-sm text-slate-400'>
+          Already have an account?{' '}
+          <Link to='/login' className='font-semibold text-amber-400 hover:underline'>Login</Link>
+        </p>
       </main>
     </section>
   )

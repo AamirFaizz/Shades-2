@@ -17,7 +17,7 @@ async function RegisterUser(req, res) {
 
     if (isAlready) {
         return res.status(409).json({
-            message: isAlready.username === username ? 'Username Already Exists' : 'Email Already Exists'
+            message: 'username or email already exists'
         })
     }
 
@@ -61,7 +61,7 @@ async function LoginUser(req, res) {
 
     if (!user) {
         return res.status(401).json({
-            message: 'User Invlid'
+            message: 'Invalid User or Email'
         })
     }
 
@@ -69,7 +69,7 @@ async function LoginUser(req, res) {
 
     if (!isMatchPassword) {
         return res.status(404).json({
-            message: 'Password Incorrect'
+            message: 'Invalid User or Email'
         })
     }
 
